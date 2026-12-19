@@ -1,45 +1,38 @@
-# player-interface
+# Player Interface
 
+A small grid-movement exercise built around an abstract Player class and a concrete Pawn implementation.
 
-from abc import ABC, abstractmethod
-import random
+## Features
+- Start a player at grid position (0, 0).
+- Store each position in a movement history.
+- Select and perform a random available move.
+- Define level-up behaviour through an abstract method.
+- Give the Pawn four orthogonal moves initially.
+- Add four diagonal moves when the Pawn levels up.
 
-class Player(ABC):
-    def __init__(self):
-        self.moves = []
-        self.position = (0, 0)
-        self.path = [self.position]
+## Concepts demonstrated
+- Abstract base classes with ABC
+- Abstract methods
+- Inheritance and super()
+- Lists, tuples, and random.choice
+- Updating object state
+- Method implementation in a subclass
 
-    def make_move(self):
-        move = random.choice(self.moves)
+## Requirements
+- Python 3.8 or later
+- No third-party packages
 
-        self.position = (
-            self.position[0] + move[0],
-            self.position[1] + move[1]
-        )
+## Run
+```bash
+python player.py
+```
 
-        self.path.append(self.position)
-        return self.position
+## Project structure
+```text
+player-interface/
+├── player.py
+└── README.md
+```
 
-    @abstractmethod
-    def level_up(self):
-        pass
-
-
-class Pawn(Player):
-    def __init__(self):
-        super().__init__()
-        self.moves = [
-            (0, 1),   # Up
-            (0, -1),  # Down
-            (-1, 0),  # Left
-            (1, 0)    # Right
-        ]
-
-    def level_up(self):
-        self.moves.extend([
-            (-1, 1),   # Up-left
-            (1, 1),    # Up-right
-            (-1, -1),  # Down-left
-            (1, -1)    # Down-right
-        ])
+## Scope
+This is a basic grid movement demonstration. It does not implement board boundaries, collision detection, or a complete game engine.
